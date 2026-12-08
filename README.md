@@ -35,3 +35,15 @@ On a headless machine, provide a scoped workspace key via `YI_CLOUD_API_KEY`. To
 Wait for a VM to stop with `yicloud vm wait VM_ID --state stopped`. Connect with `yicloud vm ssh VM_ID` or read the boot console with `yicloud vm serial VM_ID`. After deletion, `yicloud vm receipt VM_ID` reports the final charges. Sandboxes also support receipts and can stream command output with `yicloud sandbox exec SANDBOX_ID --cmd "python3 --version" --stream`.
 
 Use `yicloud --help` and `yicloud sandbox --help` for available commands. To uninstall, rerun the original installer with `--uninstall` on macOS/Linux or `-Uninstall` on Windows.
+
+## Agent workflows in 0.3.0
+
+Use `yicloud profile list` and `yicloud profile use NAME` to switch between configured accounts. Check the effective endpoint, workspace, API key permissions and available tools with `yicloud doctor --require sandbox --output json`.
+
+To run a billable temporary job, upload an input, execute a command and download its output:
+
+```sh
+yicloud sandbox run --class small --label job=checksum --upload ./input.txt /workspace/input.txt --cmd "sha256sum /workspace/input.txt > /workspace/result.txt" --download /workspace/result.txt ./result.txt --output json
+```
+
+Read `execution.exit_code` and `cleanup.confirmed` in the result. If a create request is interrupted before returning a resource ID, use `yicloud operation list` and `yicloud operation recover OPERATION_ID` on the same device and profile. List matching resources with `yicloud sandbox list --label job=checksum --all`. See the [CLI guide](https://theyilabs.com/docs/cloud/guides/cli.html#agent-workflows).
