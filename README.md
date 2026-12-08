@@ -24,11 +24,14 @@ Follow the PATH instructions printed by the installer. It verifies the selected 
 
 ```sh
 yicloud configure
-yicloud region list
+yicloud class list
+yicloud vm create --class small --hours 1 --dry-run
 yicloud sandbox list --output json
 yicloud model list --for claude
 ```
 
 On a headless machine, provide a scoped workspace key via `YI_CLOUD_API_KEY`. To launch an installed Claude Code or Codex, select an available model ID for that agent and run `yicloud agent run claude --model MODEL_ID` or `yicloud agent run codex --model MODEL_ID`. Consult the release notes for tested configurations.
+
+Wait for a VM to stop with `yicloud vm wait VM_ID --state stopped`. Connect with `yicloud vm ssh VM_ID` or read the boot console with `yicloud vm serial VM_ID`. After deletion, `yicloud vm receipt VM_ID` reports the final charges. Sandboxes also support receipts and can stream command output with `yicloud sandbox exec SANDBOX_ID --cmd "python3 --version" --stream`.
 
 Use `yicloud --help` and `yicloud sandbox --help` for available commands. To uninstall, rerun the original installer with `--uninstall` on macOS/Linux or `-Uninstall` on Windows.
